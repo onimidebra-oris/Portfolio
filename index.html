@@ -3,10 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Edit portfolio</title>
+  <title>Debra Onimi Orisaremi | Salesforce Consultant</title>
+  <meta name="description" content="Salesforce consultant and QA & test lead: Sales Cloud, Service Cloud, Agentforce and AI implementations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" data-bind="name">Debra Onimi Orisaremi</a>
+      <nav>
+        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-text">
+        <p class="eyebrow" data-bind="title"></p>
+        <h1 data-bind="name"></h1>
+        <p class="lede" data-bind="intro"></p>
+        <div class="actions">
+          <a class="btn primary" id="email-btn" href="#contact">Get in touch</a>
+          <a class="btn" href="#projects">See my projects</a>
+          <a class="btn" id="cv-btn" href="#" hidden>Download CV</a>
+          <a class="btn" id="linkedin-btn" href="#" target="_blank" rel="noopener" hidden>LinkedIn</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img id="photo" alt="Portrait of Debra Onimi Orisaremi" width="560" height="603">
+        <div class="photo-badge"><span id="cert-count">4</span> Salesforce certifications</div>
+      </div>
+    </section>
+
+    <section class="stats wrap" id="stats"></section>
+
+    <section class="band" id="certifications">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Certifications</h2>
+          <a class="small-link" href="https://trailhead.salesforce.com/credentials/verification" target="_blank" rel="noopener">Verify on Trailhead &rarr;</a>
+        </div>
+        <div class="cert-grid" id="cert-grid"></div>
+      </div>
+    </section>
+
+    <section class="wrap" id="expertise">
+      <div class="section-head"><h2>Expertise</h2></div>
+      <div class="expertise" id="expertise-list"></div>
+      <p class="meta-line" id="meta-line"></p>
+    </section>
+
+    <section class="wrap" id="projects">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      </div>
+      <div class="projects" id="project-list"></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <h2>Let's work together</h2>
+        <p>Open to Salesforce implementation, Agentforce and QA lead roles.</p>
+        <a class="btn primary big" id="contact-email" href="#"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>&copy; <span id="year"></span> <span data-bind="name"></span></span>
+  </footer>
+
+  <script src="/app.js"></script>
 </body>
 </html>
