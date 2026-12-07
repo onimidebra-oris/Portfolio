@@ -1,0 +1,46 @@
+{
+  "name": "Debra Onimi Orisaremi",
+  "title": "Salesforce Consultant | QA & Test Lead",
+  "photo": "/images/debra.jpg",
+  "intro": "I implement Salesforce end to end: discovery, process mapping, solution design, configuration and integrations, then test every change before it reaches users. My recent work covers Sales Cloud, Agentforce agents and AI (MCP) connections for clients in the US, EMEA and Africa.",
+  "email": "onimidebra@gmail.com",
+  "linkedin": "",
+  "cv": "",
+  "location": "",
+  "education": "Bachelor's Degree in Computer Science, Federal University of Oye Ekiti, Nigeria",
+  "languages": "English (Native)",
+  "stats": [
+    { "value": "5+", "label": "years implementing and administering Salesforce" },
+    { "value": "3+", "label": "years of data migration and integration" },
+    { "value": "4", "label": "Salesforce certifications" },
+    { "value": "2", "label": "years with HubSpot and Zoho" }
+  ],
+  "certifications": [
+    { "name": "Data Cloud Consultant", "id": "383070" },
+    { "name": "Agentforce Specialist", "id": "5586269" },
+    { "name": "Nonprofit Cloud Consultant", "id": "4838578" },
+    { "name": "Platform Administrator", "id": "2815972" }
+  ],
+  "expertise": [
+    {
+      "group": "Salesforce clouds",
+      "items": ["Sales Cloud", "Service Cloud", "Agentforce", "Data Cloud", "Experience Cloud", "Marketing Cloud", "Nonprofit Cloud"]
+    },
+    {
+      "group": "Integrations and tools",
+      "items": ["Salesforce MCP (Claude)", "Slack", "Gmail", "monday.com", "QuickBooks", "Zapier", "Gearset", "Salesforce CLI", "DocuSign", "PandaDoc", "Calendly", "Stripe", "Docebo LMS", "Data Loader", "Bulk API", "SSIS", "Microsoft SQL", "CozyRoc"]
+    },
+    {
+      "group": "Development and customisation",
+      "items": ["Record-Triggered Flows", "DLRS Rollup Summaries", "Validation Rules", "Escalation Rules", "Approval Processes", "Global Value Sets", "Dynamic Forms", "Lightning Components", "Kanban Boards", "Reports & Dashboards"]
+    },
+    {
+      "group": "Testing and delivery",
+      "items": ["UAT planning", "Manual test scripts", "Defect triage and root cause analysis", "Sandbox-to-production releases", "Configuration workbooks", "UPN process maps", "Training guides"]
+    },
+    {
+      "group": "Also familiar with",
+      "items": ["HubSpot", "Zoho", "Power BI", "Tableau", "Jira", "Asana", "Trello"]
+    }
+  ]
+}

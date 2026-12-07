@@ -1,0 +1,82 @@
+# Decap CMS settings.
+backend:
+  name: github
+  repo: onimidebra-oris/Portfolio
+  branch: main
+
+# Lets you edit on your own computer with "npx decap-server" (see README.md).
+local_backend: true
+
+media_folder: images
+public_folder: /images
+site_url: /
+display_url: /
+
+collections:
+  - name: content
+    label: Portfolio
+    files:
+      - name: site
+        label: Profile, certifications and expertise
+        file: content/site.json
+        fields:
+          - { name: name, label: Name, widget: string }
+          - { name: title, label: Job title, widget: string }
+          - { name: photo, label: Photo, widget: image }
+          - { name: intro, label: Introduction, widget: text }
+          - { name: email, label: Email, widget: string }
+          - { name: linkedin, label: LinkedIn URL, widget: string, required: false }
+          - { name: cv, label: CV (PDF), widget: file, required: false }
+          - { name: location, label: Location, widget: string, required: false }
+          - { name: education, label: Education, widget: string, required: false }
+          - { name: languages, label: Languages, widget: string, required: false }
+          - name: stats
+            label: Headline numbers
+            widget: list
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { name: value, label: Number, widget: string }
+              - { name: label, label: Label, widget: string }
+          - name: certifications
+            label: Certifications
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Certification, widget: string }
+              - { name: id, label: Credential ID, widget: string, required: false }
+          - name: expertise
+            label: Expertise groups
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { name: group, label: Group name, widget: string }
+              - name: items
+                label: Skills
+                widget: list
+                field: { name: item, label: Skill, widget: string }
+
+      - name: projects
+        label: Projects
+        file: content/projects.json
+        fields:
+          - name: projects
+            label: Projects (top of the list shows first)
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: area, label: Area (used for the filter buttons), widget: string, hint: "For example Sales Cloud, Service Cloud, Agentforce & AI" }
+              - { name: industry, label: Industry, widget: string, required: false }
+              - { name: role, label: My role, widget: string }
+              - { name: summary, label: Short summary, widget: text }
+              - { name: challenge, label: Challenge, widget: text, required: false }
+              - name: responsibilities
+                label: What I did
+                widget: list
+                hint: "Start a point with a short heading and a colon to make the heading bold, e.g. Testing and QA: ..."
+                field: { name: point, label: Point, widget: text }
+              - { name: outcome, label: Outcome, widget: text, required: false }
+              - name: tech
+                label: Technology
+                widget: list
+                field: { name: item, label: Technology, widget: string }

@@ -1,0 +1,160 @@
+{
+  "projects": [
+    {
+      "title": "Sales Cloud and stock management implementation for a waste management and recycling company",
+      "area": "Sales Cloud",
+      "industry": "Waste Management & Recycling",
+      "role": "Salesforce Implementation Consultant",
+      "tech": ["Sales Cloud", "Custom Objects and Record Types", "Record-Triggered Flows", "DLRS Rollup Summaries", "Formula Fields", "Validation Rules", "Global Value Sets", "Dynamic Forms", "Reports & Dashboards", "Salesforce CLI", "Salesforce MCP (Claude)", "Zapier", "QuickBooks", "WhatsApp Business"],
+      "summary": "Implemented Salesforce as the client's operating system for collecting, stocking and selling recycled products: from the collection record a driver fills in, through stock on hand, quotes and invoiced projects, to the management dashboards and AI and accounting integrations.",
+      "challenge": "Collections, stock and sales lived in separate places, so management could not see how much stock was collected, on hold or sold. Sales reports under-counted quantities sold, dashboard targets were out of date, and data from QuickBooks quotes did not reach Salesforce.",
+      "responsibilities": [
+        "Business analysis before build: ran discovery and working sessions with the client, mapped the collection-to-sale process as UPN diagrams, documented requirements, fields and automations in the configuration workbook, and presented the solution design for sign-off before configuring Salesforce.",
+        "Collection and delivery records: implemented a custom object with Collection and Delivery record types to capture material type, quantity, vehicle, location, collection date and customer signature for every pickup and delivery.",
+        "Stock management: built stock tracking for each recycled product (collected, usable after processing loss, on hold, sold and available) using DLRS rollups from collection records and project line items, with formula fields for processed and available stock.",
+        "Sales process automation: configured project stages from Evaluation to Project Closed and built a record-triggered flow that moves stock from On Hold at quotation to Sold at execution and invoicing, with validation rules for order, quote and invoice numbers.",
+        "Data model extensions: added District/Province on a shared global value set and Project Location to projects, with a flow that defaults the district from the account, laid out with Dynamic Forms.",
+        "Reporting and dashboards: built stock reports, quarterly collection reports by material type, a sales clean-up report and a no-activity account report; updated production dashboard targets for activities, pipeline and closed-won sales.",
+        "Integrations: implemented a read-only Salesforce MCP connection to Claude so the team can query live accounts and pipeline in plain language, and scoped the QuickBooks quote sync (Zapier) and WhatsApp Business alerts.",
+        "Data audit: audited production and sandbox read-only with the Salesforce CLI and SOQL, and reported data gaps with clean-up steps, including 63 invoiced sales with no product line item.",
+        "Testing and QA: wrote the end-to-end UAT pack (kickoff deck plus 20 test conditions and 90 steps), tested every stock calculation end to end in the sandbox, found and fixed a defect where sold stock stayed marked as reserved, and reconciled report and dashboard totals against the product records."
+      ],
+      "outcome": "The client now tracks its recycled products from collection to sale in one system, stock updates automatically as deals move through the pipeline, and management reports on collections, stock and sales against current targets."
+    },
+    {
+      "title": "Agentforce SDR agent implementation on Sales Cloud for a digital media publisher",
+      "area": "Agentforce & AI",
+      "industry": "Media & Publishing",
+      "role": "Salesforce & Agentforce Implementation Consultant",
+      "tech": ["Agentforce (SDR Agent)", "Sales Cloud", "Prompt Builder", "Cadences", "Lead Assignment", "Email Approvals", "Gmail Integration", "Meeting Settings", "Agent Topics and Actions", "Permission Set Groups", "Gearset", "Reports & Dashboards"],
+      "summary": "Implemented an Agentforce SDR agent in Sales Cloud that engages new leads by email on behalf of sales reps, follows up when leads go quiet, and books meetings, with reps approving outreach before it is sent.",
+      "challenge": "Sales reps could not follow up every new lead quickly or consistently, so leads went cold. The client needed automated outreach that still kept reps in control of what was sent and kept each conversation in one email thread.",
+      "responsibilities": [
+        "Business analysis before build: gathered the sales team's outreach and qualification rules, mapped the lead-to-meeting process as a UPN diagram, documented agent topics, actions, email rules and cadence timing in the configuration workbook, and presented the solution design for sign-off.",
+        "Configured the SDR agent: agent topics and actions, lead assignment through an Assign Agent action, and the agent's tone, instructions and handoff rules.",
+        "Created prompt templates in Prompt Builder for personalised outreach using each lead's name, role and company details.",
+        "Implemented the outreach flow: the agent drafts a personalised email, the rep edits and approves it, and the approved email is sent through the Gmail integration and logged on the lead.",
+        "Set up follow-up nudges that stop automatically when a lead replies, and meeting booking when a lead is ready to talk.",
+        "Added the rep's meeting link and a custom meeting subject to the booking confirmation through Meeting Settings, a workaround I found after Salesforce Support advised it could not be done in the standard booking flow.",
+        "Analysed Agentforce credit consumption across the full engagement cycle so the client could forecast running costs.",
+        "Built access with permission set groups and deployed the agent from UAT to production with Gearset.",
+        "Testing and QA: tested the full engagement cycle end to end against the requirements, traced duplicate email threads to how Salesforce sends through Gmail, escalated platform defects to Salesforce Support, and validated the release in production.",
+        "Wrote the end user and admin training guides with video walkthroughs and handed the solution over to the client team."
+      ],
+      "outcome": "Every new lead now gets timely, personalised outreach and follow-up, prospects receive a confirmation with the meeting link and a branded subject, and the client runs the agent in production with trained users."
+    },
+    {
+      "title": "Agentforce SDR agent JumpStart implementation for an environmental, health and safety consultancy",
+      "area": "Agentforce & AI",
+      "industry": "Environmental, Health & Safety (EHS) Consulting",
+      "role": "Salesforce & Agentforce Implementation Consultant",
+      "tech": ["Agentforce (SDR Agent)", "Sales Cloud", "Cadences", "Prompt Templates", "Outlook Integration", "Meeting Settings", "List Views", "Reports & Dashboards", "UPN Process Maps", "Configuration Workbook"],
+      "summary": "A JumpStart engagement to implement an Agentforce SDR agent that reaches out to prospects, answers their questions from the firm's own service material, and books EHS discussions with the sales team.",
+      "challenge": "The firm needed consistent outreach to prospects across several US states without adding headcount, with emails that followed its own templates and meetings that arrived in reps' Outlook calendars with clear subjects.",
+      "responsibilities": [
+        "Business analysis before build: mapped the end-to-end SDR process as a UPN diagram (later adopted by Trail Consult as the template for its other SDR agent engagements), populated the configuration workbook from the client's service PDFs, and presented the solution design for sign-off.",
+        "Configured the SDR agent and cadences with the Outlook integration, including Send as Seller and manual approval settings in the new cadence builder.",
+        "Set the email subject and body to follow the client's own template document, and investigated why formatting appeared in some generated emails and not others.",
+        "Customised the meeting invite subject to the prospect's company name plus \"EHS Discussion\", with the meeting link in the confirmation.",
+        "Confirmed the agent recognises other ways of asking for a meeting, such as \"call\" or \"availability\", and showed how to target prospects by criteria using list views and agent assignment.",
+        "Testing and QA: wrote the UAT test script and ran UAT with the client, and retested approval behaviour after cadence setting changes in sandbox and production.",
+        "Secured client sign-off, deployed the agent to production, and validated outreach and meeting booking live."
+      ],
+      "outcome": "The firm went live with an SDR agent that sends on-brand outreach, recognises meeting requests in natural language, and books clearly named EHS discussions straight into reps' calendars."
+    },
+    {
+      "title": "Agentforce FAQ agent and monday.com integration in Slack for an events agency",
+      "area": "Agentforce & AI",
+      "industry": "Events & Meetings",
+      "role": "Salesforce & AI Implementation Consultant / Business Analyst",
+      "tech": ["Agentforce FAQ Agent", "Knowledge grounding (Google Drive sync)", "Create Case action", "Salesforce MCP Server", "Slack (Slackbot skills)", "monday.com MCP", "Configuration Workbook"],
+      "summary": "Implemented an employee assistant in Slack for 80+ staff, combining an Agentforce FAQ agent grounded in company policy documents with access to each person's project tasks in monday.com.",
+      "challenge": "Staff searched many Slack channels, documents and monday.com boards for answers, questions about policies and owners went to people by hand, and project managers juggled tasks across 21 client workspaces.",
+      "responsibilities": [
+        "Business analysis before build: gathered requirements in discovery calls and an employee survey, mapped how staff find answers and tasks as UPN diagrams, and documented sources, actions and access in the configuration workbook.",
+        "Implemented the Agentforce FAQ agent grounded in company policy content from a weekly Google Drive sync, with sources on answers.",
+        "Configured a Create Case action so a question the agent cannot answer becomes a request for the owning team, such as HR, IT or travel.",
+        "Exposed the FAQ agent to Slack through a Salesforce MCP server and connected monday.com through its MCP server, so one Slackbot answers policy and task questions.",
+        "Built Slackbot skills for task lookups and daily task summaries.",
+        "Testing and QA: tested the Slack integration end to end against the configuration workbook test cases and real employee questions, fixed answers that were cut short, and flagged security gaps such as write permissions against a read-only scope.",
+        "Built the next-quarter roadmap from the user survey: 13 scored workstreams with impact, effort and hours."
+      ],
+      "outcome": "Employees get policy answers and their monday.com tasks in Slack, unanswered questions reach the right team as cases, and the client has a scored roadmap to grow adoption."
+    },
+    {
+      "title": "Sales Cloud implementation: lead and opportunity management with pipeline visibility",
+      "area": "Sales Cloud",
+      "industry": "",
+      "role": "Salesforce Sales Cloud Consultant",
+      "tech": ["Sales Cloud", "Lead Management", "Opportunity Stages", "Path", "Collaborative Forecasting", "Salesforce CPQ", "DocuSign"],
+      "summary": "Made the sales process consistent, easier for sales reps to follow, and visible to management.",
+      "challenge": "Sales reps handled leads and opportunities differently, which made it hard for management to track progress, keep data consistent and forecast revenue accurately.",
+      "responsibilities": [
+        "Designed the lead process: every new lead enters Salesforce with statuses from New to Qualified or Unqualified, and converts into an account, contact and opportunity when ready.",
+        "Customised opportunity stages to the client's real sales cycle: Qualification, Demo, Quote Review, CPQ Quote, Contracting, DocuSign, Booking and Closed, with stage percentages for expected revenue.",
+        "Enabled Collaborative Forecasting so managers and reps could track pipeline, commit deals and forecast more accurately.",
+        "Configured Salesforce CPQ so reps add products, pricing and quantities and generate quote PDFs directly from Salesforce, with quote statuses from Draft to Accepted or Rejected.",
+        "Integrated DocuSign so customers sign contracts electronically and Salesforce updates automatically.",
+        "Added a Path with key fields and guidance at each stage, so reps always knew what to fill in before moving forward."
+      ],
+      "outcome": "Reps follow a clear, guided process, important information is captured at the right time, managers see the full pipeline and forecast more accurately, and quotes and contracts are faster and error-free."
+    },
+    {
+      "title": "Multi-business-unit Sales Cloud and CPQ implementation for a manufacturing company",
+      "area": "Sales Cloud",
+      "industry": "Manufacturing & Industrial",
+      "role": "Salesforce Admin and Consultant",
+      "tech": ["Sales Cloud", "Salesforce CPQ", "DocuSign", "Security & Sharing", "Role Hierarchy", "Approval Processes", "Reports & Dashboards"],
+      "summary": "Implemented Sales Cloud to support several business units, each with its own processes, users, data and reporting, while standardising lead management, opportunity stages, quoting and approvals.",
+      "challenge": "Each business unit needed to see only its own data and follow its own sales cycle, while the organisation still needed shared processes, collaboration and compliance.",
+      "responsibilities": [
+        "Gathered requirements with stakeholders and set up business units with a global picklist and a Business Unit Details app, linked to quotes and accounts for accurate reporting.",
+        "Designed the role hierarchy (General Manager, Sales Manager, Account Executive) and built profiles and public groups for each business unit.",
+        "Implemented sharing rules across accounts, contacts, leads, opportunities and quotes so sensitive data stayed within the right unit while allowing collaboration where needed.",
+        "Created unit-specific fields, page layouts, picklist values and price books.",
+        "Installed and configured Salesforce CPQ: product catalogues, bundles, pricing rules, quote templates and a quote approval process based on amount and product type.",
+        "Integrated DocuSign to automate contract signatures and order forms, and stored unit-specific terms and conditions in Salesforce Libraries.",
+        "Developed training materials and guided the sales team through the new quoting and approval process."
+      ],
+      "outcome": "Each business unit works in its own secure space with its own pricing and sales cycle, and quoting, approvals and signatures run through one standard process."
+    },
+    {
+      "title": "Service Cloud implementation for a logistics company",
+      "area": "Service Cloud",
+      "industry": "Logistics & Transportation",
+      "role": "Salesforce Service Cloud Consultant",
+      "tech": ["Service Cloud", "Omni-Channel", "Email-to-Case", "Web-to-Case", "Round Robin Assignment", "Escalation Rules", "Knowledge", "Flows", "Email Templates", "Reports & Dashboards", "Integrations"],
+      "summary": "Implemented Service Cloud from scratch to centralise case management, automate workflows and escalations, balance agent workloads, and give real-time visibility into support performance.",
+      "challenge": "Customer service was fragmented across channels without proper tracking, which led to slow case resolution, long call handling times, unbalanced agent workloads and low customer satisfaction.",
+      "responsibilities": [
+        "Implemented Service Cloud and optimised workflows, cutting call handling time by 15%.",
+        "Designed automation with flows, escalation rules and approvals for faster case resolution.",
+        "Configured Round Robin case assignment to balance workloads, and Email-to-Case to turn customer emails into cases automatically.",
+        "Enabled omni-channel support (phone, email, chat and social) and customised the service console for a single view of cases, history and shipment data.",
+        "Added file upload to web forms for shipping documents and invoices.",
+        "Created a knowledge base for self-service that reduced resolution time by 15%.",
+        "Integrated Service Cloud with logistics systems for real-time shipment and delivery tracking.",
+        "Defined access with profiles and permission sets, built KPI reports and dashboards, and trained agents on the new processes."
+      ],
+      "outcome": "Cases from every channel are tracked in one place, workloads are balanced automatically, and call handling and resolution times both fell by 15%."
+    },
+    {
+      "title": "Nonprofit Cloud and Marketing Cloud implementation for donor engagement",
+      "area": "Nonprofit & Marketing Cloud",
+      "industry": "Non-profit",
+      "role": "Nonprofit Cloud Solution Consultant",
+      "tech": ["Nonprofit Cloud (NPSP)", "Marketing Cloud Engagement", "Microsoft SQL Server via SSIS", "Data Loader", "Bulk API", "Flows", "Email Templates", "Reports & Dashboards"],
+      "summary": "Implemented Nonprofit Cloud for donor management, automated fundraising workflows, and used Marketing Cloud to deliver targeted campaigns that strengthen engagement and support mental health advocacy.",
+      "challenge": "Donor data was siloed, fundraising was hard to track, and the team had few tools for personalised community engagement.",
+      "responsibilities": [
+        "Migrated donor and campaign records from Excel and SQL Server (via SSIS) into Nonprofit Cloud, cleaning the data on the way.",
+        "Configured NPSP to track donations, automate acknowledgements and measure donor engagement.",
+        "Built automation for donor follow-ups, recurring donations and pledge reminders.",
+        "Created dashboards for donation trends, campaign ROI and repeat donors.",
+        "Integrated Marketing Cloud to run donor journeys, email campaigns and targeted outreach, with reusable email templates and A/B testing to improve performance.",
+        "Created training resources and onboarded staff on Nonprofit Cloud and Marketing Cloud."
+      ],
+      "outcome": "Donor data lives in one place, fundraising is tracked and acknowledged automatically, and the team runs personalised campaigns to grow engagement."
+    }
+  ]
+}
